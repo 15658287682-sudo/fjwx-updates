@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞剑问心助手 - 官方下载</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --code-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 36px 16px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    /* 1. Header */
+    .header {
+      text-align: center;
+      padding: 28px 24px;
+    }
+
+    .title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #bfdbfe;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .release-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 2. Primary Download Card */
+    .download-card {
+      text-align: center;
+      padding: 28px 24px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      padding: 14px 32px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .download-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .download-btn:active {
+      transform: translateY(1px);
+    }
+
+    .sys-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 3. Quick Start */
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 4. Update Notes & Checksum */
+    .highlights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .highlights-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .highlights-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .checksum-box {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .checksum-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .checksum-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--code-bg);
+      border-color: #cbd5e1;
+    }
+
+    .checksum-value {
+      display: block;
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: #334155;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 12px 36px;
+      }
+
+      .card {
+        padding: 20px 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .download-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card header">
+      <div class="title-row">
+        <h1>飞剑问心助手</h1>
+        <span class="version-badge" id="version-badge">v2.3.1</span>
+      </div>
+      <p class="release-meta">发布日期：<span id="release-date">2026-11-28</span></p>
+    </section>
+
+    <section class="card download-card">
+      <a class="download-btn" id="download-btn" href="https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.1.zip" download>
+        立即下载最新版 (v2.3.1)
+      </a>
+      <p class="sys-note">Windows 10/11 · 绿色免安装 · 免费试用 1 小时</p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">三步上手</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-title">完整解压文件夹</div>
+          <div class="step-desc">下载后右键将压缩包全部解压到独立文件夹，勿在压缩包内直接运行。</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-title">右键管理员运行</div>
+          <div class="step-desc">打开解压目录，右键主程序选择“以管理员身份运行”。</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-title">试用或激活使用</div>
+          <div class="step-desc">新设备支持免费试用 1 小时，也可直接输入卡密激活正式授权。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">本次更新说明</h2>
+      <ul class="highlights-list" id="highlights-list"></ul>
+      <div class="checksum-box">
+        <div class="checksum-header">
+          <span class="checksum-label">官方压缩包 SHA-256 校验码</span>
+          <button class="copy-btn" id="copy-sha-btn" type="button">复制校验码</button>
+        </div>
+        <code class="checksum-value" id="sha256-value">5a69f0443f835a9f954eace419468582c1b9388072a8dcfe8d8786a435af62cb</code>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var FALLBACK = {
+        LatestVersion: '2.3.1',
+        ReleaseDate: '2026-11-28',
+        Highlights: '1. 三钥分离与原子落账安全基线; 2. 全套依赖与下载包SHA-256及发布签名校验; 3. 双窗运行期授权停机与换机解绑门禁',
+        DownloadUrl: 'https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.1.zip',
+        ReleaseZipSha256: '5a69f0443f835a9f954eace419468582c1b9388072a8dcfe8d8786a435af62cb'
+      };
+
+      var versionBadge = document.getElementById('version-badge');
+      var releaseDate = document.getElementById('release-date');
+      var downloadBtn = document.getElementById('download-btn');
+      var highlightsList = document.getElementById('highlights-list');
+      var shaValue = document.getElementById('sha256-value');
+      var copyBtn = document.getElementById('copy-sha-btn');
+
+      function parseHighlights(raw) {
+        if (typeof raw !== 'string' || !raw.trim()) {
+          return [];
+        }
+        return raw
+          .split(/[;\n；]+/)
+          .map(function (item) {
+            return item.replace(/^\s*\d+\.\s*/, '').trim();
+          })
+          .filter(Boolean);
+      }
+
+      function renderData(data) {
+        var ver = (typeof data.LatestVersion === 'string' && data.LatestVersion.trim())
+          ? data.LatestVersion.trim()
+          : FALLBACK.LatestVersion;
+        var date = (typeof data.ReleaseDate === 'string' && data.ReleaseDate.trim())
+          ? data.ReleaseDate.trim()
+          : FALLBACK.ReleaseDate;
+        var sha = (typeof data.ReleaseZipSha256 === 'string' && data.ReleaseZipSha256.trim())
+          ? data.ReleaseZipSha256.trim()
+          : FALLBACK.ReleaseZipSha256;
+        var url = (typeof data.DownloadUrl === 'string' && data.DownloadUrl.trim().indexOf('https://') === 0)
+          ? data.DownloadUrl.trim()
+          : FALLBACK.DownloadUrl;
+        var notes = parseHighlights(
+          (typeof data.Highlights === 'string' && data.Highlights.trim())
+            ? data.Highlights
+            : FALLBACK.Highlights
+        );
+
+        versionBadge.textContent = 'v' + ver;
+        releaseDate.textContent = date;
+        downloadBtn.href = url;
+        downloadBtn.textContent = '立即下载最新版 (v' + ver + ')';
+        shaValue.textContent = sha;
+
+        while (highlightsList.firstChild) {
+          highlightsList.removeChild(highlightsList.firstChild);
+        }
+        notes.forEach(function (note) {
+          var li = document.createElement('li');
+          li.textContent = note;
+          highlightsList.appendChild(li);
+        });
+      }
+
+      copyBtn.addEventListener('click', function () {
+        var text = shaValue.textContent || '';
+        if (!text) return;
+
+        function markCopied() {
+          copyBtn.textContent = '已复制';
+          setTimeout(function () {
+            copyBtn.textContent = '复制校验码';
+          }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      });
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (e) {
+          copyBtn.textContent = '请手动复制';
+        }
+        document.body.removeChild(ta);
+      }
+
+      renderData(FALLBACK);
+
+      if (typeof fetch === 'function') {
+        fetch('./policy.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function (json) {
+            if (json && typeof json === 'object') {
+              renderData(json);
+            }
+          })
+          .catch(function () {
+            // 保留默认兜底数据
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
