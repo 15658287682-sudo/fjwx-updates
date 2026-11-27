@@ -298,8 +298,8 @@
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <div class="step-title">右键管理员运行</div>
-          <div class="step-desc">打开解压目录，右键主程序选择“以管理员身份运行”。</div>
+          <div class="step-title">双击打开程序</div>
+          <div class="step-desc">打开解压后的文件夹，直接双击主程序即可启动，绿色免安装。</div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
@@ -324,10 +324,16 @@
 
   <script>
     (function () {
+      var PLAYER_NOTES = [
+        '新增双开组队模式，双窗协作挂机更顺畅',
+        '细化多种丹药与补给选项，自动吃药设置更灵活',
+        '优化日常流程识别与运行稳定性，体验更省心'
+      ];
+
       var FALLBACK = {
         LatestVersion: '2.3.1',
         ReleaseDate: '2026-11-28',
-        Highlights: '1. 三钥分离与原子落账安全基线; 2. 全套依赖与下载包SHA-256及发布签名校验; 3. 双窗运行期授权停机与换机解绑门禁',
+        Highlights: PLAYER_NOTES.join('; '),
         DownloadUrl: 'https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.1.zip',
         ReleaseZipSha256: '5a69f0443f835a9f954eace419468582c1b9388072a8dcfe8d8786a435af62cb'
       };
@@ -338,18 +344,6 @@
       var highlightsList = document.getElementById('highlights-list');
       var shaValue = document.getElementById('sha256-value');
       var copyBtn = document.getElementById('copy-sha-btn');
-
-      function parseHighlights(raw) {
-        if (typeof raw !== 'string' || !raw.trim()) {
-          return [];
-        }
-        return raw
-          .split(/[;\n；]+/)
-          .map(function (item) {
-            return item.replace(/^\s*\d+\.\s*/, '').trim();
-          })
-          .filter(Boolean);
-      }
 
       function renderData(data) {
         var ver = (typeof data.LatestVersion === 'string' && data.LatestVersion.trim())
@@ -364,11 +358,6 @@
         var url = (typeof data.DownloadUrl === 'string' && data.DownloadUrl.trim().indexOf('https://') === 0)
           ? data.DownloadUrl.trim()
           : FALLBACK.DownloadUrl;
-        var notes = parseHighlights(
-          (typeof data.Highlights === 'string' && data.Highlights.trim())
-            ? data.Highlights
-            : FALLBACK.Highlights
-        );
 
         versionBadge.textContent = 'v' + ver;
         releaseDate.textContent = date;
@@ -379,7 +368,7 @@
         while (highlightsList.firstChild) {
           highlightsList.removeChild(highlightsList.firstChild);
         }
-        notes.forEach(function (note) {
+        PLAYER_NOTES.forEach(function (note) {
           var li = document.createElement('li');
           li.textContent = note;
           highlightsList.appendChild(li);
