@@ -276,16 +276,16 @@
     <section class="card header">
       <div class="title-row">
         <h1>飞剑问心助手</h1>
-        <span class="version-badge" id="version-badge">v2.3.1</span>
+        <span class="version-badge" id="version-badge">v2.3.2</span>
       </div>
       <p class="release-meta">发布日期：<span id="release-date">2026-11-28</span></p>
     </section>
 
     <section class="card download-card">
-      <a class="download-btn" id="download-btn" href="https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.1.zip" download>
-        立即下载最新版 (v2.3.1)
+      <a class="download-btn" id="download-btn" href="https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.2.zip" download>
+        立即下载最新版 (v2.3.2)
       </a>
-      <p class="sys-note">Windows 10/11 · 绿色免安装 · 免费试用 1 小时</p>
+      <p class="sys-note">Windows 10/11 · 绿色免安装 · 凭激活码使用</p>
     </section>
 
     <section class="card">
@@ -303,8 +303,8 @@
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <div class="step-title">试用或激活使用</div>
-          <div class="step-desc">新设备支持免费试用 1 小时，也可直接输入卡密激活正式授权。</div>
+          <div class="step-title">联系卖家激活</div>
+          <div class="step-desc">在软件内复制本机机器码，发给卖家，再粘贴收到的激活码。</div>
         </div>
       </div>
     </section>
@@ -317,7 +317,7 @@
           <span class="checksum-label">官方压缩包 SHA-256 校验码</span>
           <button class="copy-btn" id="copy-sha-btn" type="button">复制校验码</button>
         </div>
-        <code class="checksum-value" id="sha256-value">dd15d7aa408a971eeb52402238d32926cbfb4a025a65a07d7b2f23a1c946e054</code>
+        <code class="checksum-value" id="sha256-value">30a2bff084345ac7980e9c538125326bc14ad78a9726d65648b9fda431a289cc</code>
       </div>
     </section>
   </main>
@@ -325,17 +325,16 @@
   <script>
     (function () {
       var PLAYER_NOTES = [
-        '新增双开组队模式，双窗协作挂机更顺畅',
-        '细化多种丹药与补给选项，自动吃药设置更灵活',
-        '优化日常流程识别与运行稳定性，体验更省心'
+        '关闭自助试用，使用前请联系卖家获取激活码',
+        '已有正式卡继续按原有效期使用'
       ];
 
       var FALLBACK = {
-        LatestVersion: '2.3.1',
+        LatestVersion: '2.3.2',
         ReleaseDate: '2026-11-28',
         Highlights: PLAYER_NOTES.join('; '),
-        DownloadUrl: 'https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.1.zip',
-        ReleaseZipSha256: 'dd15d7aa408a971eeb52402238d32926cbfb4a025a65a07d7b2f23a1c946e054'
+        DownloadUrl: 'https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.2.zip',
+        ReleaseZipSha256: '30a2bff084345ac7980e9c538125326bc14ad78a9726d65648b9fda431a289cc'
       };
 
       var versionBadge = document.getElementById('version-badge');
