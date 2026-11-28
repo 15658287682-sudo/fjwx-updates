@@ -170,38 +170,6 @@
       color: var(--muted);
     }
 
-    /* 4. Update Notes & Checksum */
-    .highlights-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .highlights-list li {
-      position: relative;
-      padding-left: 16px;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .highlights-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 9px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-
-    .checksum-box {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
     .checksum-header {
       display: flex;
       align-items: center;
@@ -310,29 +278,19 @@
     </section>
 
     <section class="card">
-      <h2 class="section-title">本次更新说明</h2>
-      <ul class="highlights-list" id="highlights-list"></ul>
-      <div class="checksum-box">
-        <div class="checksum-header">
-          <span class="checksum-label">官方压缩包 SHA-256 校验码</span>
-          <button class="copy-btn" id="copy-sha-btn" type="button">复制校验码</button>
-        </div>
-        <code class="checksum-value" id="sha256-value">30a2bff084345ac7980e9c538125326bc14ad78a9726d65648b9fda431a289cc</code>
+      <div class="checksum-header">
+        <span class="checksum-label">官方压缩包 SHA-256 校验码</span>
+        <button class="copy-btn" id="copy-sha-btn" type="button">复制校验码</button>
       </div>
+      <code class="checksum-value" id="sha256-value">30a2bff084345ac7980e9c538125326bc14ad78a9726d65648b9fda431a289cc</code>
     </section>
   </main>
 
   <script>
     (function () {
-      var PLAYER_NOTES = [
-        '关闭自助试用，使用前请联系卖家获取激活码',
-        '已有正式卡继续按原有效期使用'
-      ];
-
       var FALLBACK = {
         LatestVersion: '2.3.2',
         ReleaseDate: '2026-11-28',
-        Highlights: PLAYER_NOTES.join('; '),
         DownloadUrl: 'https://fjwx-updates.pages.dev/FeijianAssistant_v2.3.2.zip',
         ReleaseZipSha256: '30a2bff084345ac7980e9c538125326bc14ad78a9726d65648b9fda431a289cc'
       };
@@ -340,7 +298,6 @@
       var versionBadge = document.getElementById('version-badge');
       var releaseDate = document.getElementById('release-date');
       var downloadBtn = document.getElementById('download-btn');
-      var highlightsList = document.getElementById('highlights-list');
       var shaValue = document.getElementById('sha256-value');
       var copyBtn = document.getElementById('copy-sha-btn');
 
@@ -363,15 +320,6 @@
         downloadBtn.href = url;
         downloadBtn.textContent = '立即下载最新版 (v' + ver + ')';
         shaValue.textContent = sha;
-
-        while (highlightsList.firstChild) {
-          highlightsList.removeChild(highlightsList.firstChild);
-        }
-        PLAYER_NOTES.forEach(function (note) {
-          var li = document.createElement('li');
-          li.textContent = note;
-          highlightsList.appendChild(li);
-        });
       }
 
       copyBtn.addEventListener('click', function () {
